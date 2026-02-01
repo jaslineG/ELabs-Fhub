@@ -1,7 +1,6 @@
 from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
@@ -11,6 +10,14 @@ import uuid
 from datetime import datetime, timezone
 import json
 import re
+
+# Optional MongoDB support
+try:
+    from motor.motor_asyncio import AsyncIOMotorClient
+    MOTOR_AVAILABLE = True
+except ImportError:
+    MOTOR_AVAILABLE = False
+    print("Motor not installed (MongoDB optional)")
 
 try:
     from groq import Groq
@@ -26,7 +33,7 @@ load_dotenv(ROOT_DIR / '.env')
 # MongoDB connection (optional - for status checks)
 mongo_url = os.environ.get('MONGO_URL', '')
 db = None
-if mongo_url:
+if mongo_url and MOTOR_AVAILABLE:
     try:
         client = AsyncIOMotorClient(mongo_url)
         db = client[os.environ.get('DB_NAME', 'elabs')]
