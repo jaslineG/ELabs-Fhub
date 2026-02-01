@@ -1,0 +1,4 @@
+project_id = "atnvgoictflxkbeimegn"
+
+[functions.generate-circuit]
+verify_jwt = false

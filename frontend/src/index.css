@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 250 95% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 20%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 13% 40%;
+
+    --accent: 172 66% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 250 95% 60%;
+
+    --radius: 0.75rem;
+
+    /* Circuit specific */
+    --canvas-bg: 210 20% 98%;
+    --canvas-grid: 220 14% 90%;
+    --component-bg: 0 0% 100%;
+    --wire-red: 0 85% 55%;
+    --wire-black: 220 10% 20%;
+    --wire-blue: 210 100% 55%;
+    --led-glow: 45 100% 60%;
+    --breadboard: 220 14% 96%;
+    --sidebar-bg: 0 0% 100%;
+    --toolbar-bg: 0 0% 100%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 250 95% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 98%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 250 95% 60%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 14%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 220 60% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 20%;
+    --secondary-foreground: 220 10% 90%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 32 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 220 60% 55%;
+
+    --canvas-bg: 220 20% 12%;
+    --canvas-grid: 220 20% 18%;
+    --component-bg: 220 20% 16%;
+    --sidebar-bg: 220 20% 14%;
+    --toolbar-bg: 220 20% 14%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .circuit-canvas {
+    background-color: #fafbfc;
+    background-image: 
+      radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .component-card {
+    @apply bg-white border border-slate-200 rounded-xl p-2 cursor-grab 
+           hover:border-orange-300 hover:shadow-lg hover:shadow-orange-100 transition-all duration-200;
+  }
+
+  .component-card:active {
+    @apply cursor-grabbing scale-95;
+  }
+
+  .led-glow {
+    filter: drop-shadow(0 0 8px hsl(var(--led-glow)));
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      filter: drop-shadow(0 0 8px hsl(var(--led-glow)));
+    }
+    50% {
+      filter: drop-shadow(0 0 16px hsl(var(--led-glow)));
+    }
+  }
+
+  .wire-connection {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ai-input-glow {
+    @apply relative;
+  }
+
+  .ai-input-glow::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(var(--accent) / 0.2), hsl(var(--primary) / 0.2));
+  }
+
+  .ai-input-glow:focus-within::before {
+    @apply opacity-100;
+  }
+
+  .simulation-running {
+    @apply relative;
+  }
+
+  .simulation-running::after {
+    content: '';
+    @apply absolute top-0 right-0 w-3 h-3 bg-green-500 rounded-full animate-pulse;
+  }
+}
+
+@layer utilities {
+  .bg-canvas {
+    background-color: hsl(var(--canvas-bg));
+  }
+
+  .bg-component {
+    background-color: hsl(var(--component-bg));
+  }
+
+  .bg-sidebar {
+    background-color: hsl(var(--sidebar-bg));
+  }
+
+  .bg-toolbar {
+    background-color: hsl(var(--toolbar-bg));
+  }
+
+  .text-wire-red {
+    color: hsl(var(--wire-red));
+  }
+
+  .text-wire-black {
+    color: hsl(var(--wire-black));
+  }
+
+  .stroke-wire-red {
+    stroke: hsl(var(--wire-red));
+  }
+
+  .stroke-wire-black {
+    stroke: hsl(var(--wire-black));
+  }
+
+  .fill-accent {
+    fill: hsl(var(--accent));
+  }
+}
