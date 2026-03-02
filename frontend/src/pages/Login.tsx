@@ -16,13 +16,21 @@ export default function Login() {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     try {
       setLoading(true);
       await login(email, password);
-      navigate("/");
+      // Check for circuit param in current URL
+      const params = new URLSearchParams(window.location.search);
+      const circuitParam = params.get('circuit');
+      if (circuitParam) {
+        navigate(`/editor?circuit=${encodeURIComponent(circuitParam)}`);
+      } else {
+        navigate("/");
+      }
     } catch (error: any) {
       toast({
         title: "Login Failed",
@@ -38,7 +46,13 @@ export default function Login() {
     try {
       setLoading(true);
       await loginWithGoogle();
-      navigate("/");
+      const params = new URLSearchParams(window.location.search);
+      const circuitParam = params.get('circuit');
+      if (circuitParam) {
+        navigate(`/editor?circuit=${encodeURIComponent(circuitParam)}`);
+      } else {
+        navigate("/");
+      }
     } catch (error: any) {
       toast({
         title: "Google Login Failed",

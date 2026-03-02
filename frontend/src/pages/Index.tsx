@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useSearchParams, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Header } from "@/components/circuit/Header";
 import { EditorTabsHeader, EditorTab } from "@/components/circuit/EditorTabsHeader";
 import { ComponentLibrary } from "@/components/circuit/ComponentLibrary";
@@ -97,12 +98,32 @@ const Index = () => {
     updateWirePoints,
   } = useCircuitSimulator();
 
-  // Load shared circuit from URL
+  // Load shared circuit or direct circuit from URL
   const [searchParams] = useSearchParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const [isViewOnly, setIsViewOnly] = useState(false);
   const [isSharedProject, setIsSharedProject] = useState(false);
   const landingProjectLoadedRef = useRef(false);
+  // Load circuit from ?circuit=... param if present
+  useEffect(() => {
+    const circuitParam = searchParams.get('circuit');
+    if (circuitParam) {
+      try {
+        const decoded = decodeURIComponent(circuitParam);
+        const data = JSON.parse(decoded);
+        if (data.components && data.wires) {
+          loadCircuit(data.components, data.wires);
+          toast.success('Loaded circuit from URL');
+        }
+      } catch (e) {
+        toast.error('Invalid circuit data in URL');
+      }
+      // Remove circuit param from URL after loading
+      searchParams.delete('circuit');
+      navigate({ pathname: '/editor', search: searchParams.toString() }, { replace: true });
+    }
+  }, []); // Only run on mount
 
   // Handle project passed from Landing page search
   useEffect(() => {
